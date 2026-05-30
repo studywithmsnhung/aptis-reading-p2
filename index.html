@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APTIS READING PART 2: TỔNG HỢP ÔN TẬP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            50: '#fff7ed',  
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',  
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff7ed; 
+        }
+        .list-item {
+            transition: all 0.2s ease-in-out;
+        }
+        .correct-item {
+            border-left-width: 6px;
+            border-left-color: #10b981; 
+            background-color: #ecfdf5; 
+        }
+        .incorrect-item {
+            border-left-width: 6px;
+            border-left-color: #ef4444; 
+            background-color: #fef2f2; 
+        }
+        /* Custom highlight cho text */
+        .hl-blue { color: #2563eb; font-weight: 600; }
+        .hl-underline { text-decoration: underline; }
+    </style>
+</head>
+<body class="text-orange-900 pb-20">
+
+    <!-- Header -->
+    <header class="bg-orange-500 text-white shadow-md sticky top-0 z-20">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-layer-group text-2xl"></i>
+                <h1 class="text-lg md:text-xl font-bold tracking-wider">APTIS READING PART 2 (TỔNG HỢP)</h1>
+            </div>
+            <div class="text-sm bg-orange-600 px-3 py-1 rounded-full font-medium shadow-inner hidden md:block">
+                15 Bài Sắp Xếp
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8 space-y-12" id="quiz-container">
+        <!-- JS render content -->
+    </main>
+
+    <!-- Nút Lên Đầu Trang -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 bg-orange-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-orange-700 transition-colors z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Dữ liệu tổng hợp từ Part 2-1 và Part 2-2 (15 bài)
+        const quizzes = [
+            // ================= PART 2-1 =================
+            {
+                id: 'q1',
+                part: 'PART 2-1',
+                title: 'New colleague welcome day (Ngày chào mừng đồng nghiệp mới)',
+                startSentence: "We are pleased to welcome you to the New Colleague Welcome Day at our school.",
+                data: [
+                    "The event <mark class='bg-yellow-200 font-bold px-1'>starts at 10 AM</mark> with a short <span class='hl-underline'>welcome speech</span> in the main hall. (bắt đầu 10 giờ sáng)",
+                    "At the <span class='hl-underline'>end of the speech</span>, you will <mark class='bg-yellow-200 font-bold px-1'>meet the department</mark> head trưởng khoa and <mark class='bg-yellow-200 font-bold px-1'>other lecturers. (gặp trưởng khoa)</mark>",
+                    "They will then <span class='hl-underline'>take you on a <mark class='bg-yellow-200 font-bold px-1'>tour</mark></span> of the school's buildings and sports facilities in small groups. (tham quan)",
+                    "After that, you will <mark class='bg-yellow-200 font-bold px-1'>visit the students</mark> during their lunch break. (thăm hs)",
+                    "<mark class='bg-yellow-200 font-bold px-1'>Lunch</mark> will be served <span class='hl-underline'>on the second floor</span> of the building. (ăn trưa)"
+                ]
+            },
+            {
+                id: 'q2',
+                part: 'PART 2-1',
+                title: 'The History of Travel',
+                startSentence: "Travelling has changed over time.",
+                data: [
+                    "In the <strong>1800s</strong>, only very <strong>rich people</strong> could afford to travel long distances. (chỉ có người giàu mới đi du lịch đường dài)",
+                    "The <strong>invention sự phát minh of cars and trains</strong> had changed everything and made travelling cheaper.",
+                    "After these two means of transport, travelling becomes even easier with <strong>aeroplanes</strong>. (máy bay)",
+                    "Because flying with them is so <strong>fast</strong>, more people now <strong>go abroad đi nước ngoài</strong> for holiday and business.",
+                    "It is more <strong>convenient tiện lợi</strong> to travel to other <strong>parts of the world</strong> due to the improvement in transports"
+                ]
+            },
+            {
+                id: 'q3',
+                part: 'PART 2-1',
+                title: 'New Café in Town',
+                startSentence: "There was <strong>a new café</strong> in town so I decided to give it a try.",
+                data: [
+                    "<strong>It</strong> was <strong>full of people</strong>, and <span class='hl-underline'>the staff</span> were working hard on their first day. (đông người)",
+                    "Despite the crowd, <span class='hl-underline'>they</span> found me <strong>a nice table</strong> and brought me a <strong>menu</strong>.",
+                    "When I first looked at the menu, I was <strong>disappointed (thất vọng)</strong> since I hoped to see a variety of dishes.",
+                    "I had to choose one of those, so I decided to choose <strong>the most expensive sandwich</strong>.",
+                    "<strong>It</strong> was really <strong>good</strong> with cheese topping, and I would definitely <strong>go back</strong> to this place."
+                ]
+            },
+            {
+                id: 'q4',
+                part: 'PART 2-1',
+                title: 'Mae - The first American woman in Space',
+                startSentence: "This is the story of Mae, the first African-American woman to travel into space.",
+                data: [
+                    "With the support from her parents, she <span class='hl-blue'>went to university</span> to study <strong>science</strong>.",
+                    "Her degree enabled her to get a place on the <span class='hl-blue'><strong>training course</strong> in USA. (tham gia khoá đào tạo)</span>",
+                    "<strong>This</strong> is about space, and it helps Mae to become <strong>a member of <span class='hl-blue'>a research team. (đội nghiên cứu)</span></strong>",
+                    "As part of this <strong>group</strong>, she <span class='hl-blue'><strong>traveled to space</strong></span> and did a lot of <strong>experiments (thí nghiệm)</strong>.",
+                    "<strong>Some of those</strong> were about <span class='hl-blue'><strong>growing plants</strong></span> and <span class='hl-blue'><strong>some animals</strong></span> in a spaceship."
+                ]
+            },
+            {
+                id: 'q5',
+                part: 'PART 2-1',
+                title: 'University open day (Ngày hội chào đón SV)',
+                startSentence: null,
+                data: [
+                    "Before the open day, you should <strong>call or email us</strong> so that we can take your <strong>personal details.</strong>",
+                    "With this information, we will create an <strong>identification card</strong> for you to collect on the day",
+                    "You must <strong>show</strong> it to access the introductory talk and the morning lectures.",
+                    "Each visitor can <strong>join a question-and-answer</strong> session with current students.",
+                    "Following these presentations, you will have the opportunity to <strong>visit different departments. (thăm các khoa)</strong>"
+                ]
+            },
+            {
+                id: 'q6',
+                part: 'PART 2-1',
+                title: 'TOPIC: A FAMOUS SINGER',
+                startSentence: null,
+                data: [
+                    "He is a famous singer and he is appreciated (hâm mộ, ngưỡng mộ) by many people.",
+                    "Before becoming famous, he studied music at school when he was 15 years old.",
+                    "He spent a lot of time practicing his voice and performance",
+                    "His fashion style and performance on the stage were very unique (độc đáo), so he became well-known = famous among audiences.",
+                    "Because of that, more and more people started to recognize (nhận ra, biết đến) him."
+                ]
+            },
+            {
+                id: 'q7',
+                part: 'PART 2-1',
+                title: 'A FAMILY SPORTS DAY',
+                startSentence: "The family sports day took place (đã diễn ra) on Sunday morning in the park.",
+                data: [
+                    "The day <span class='hl-blue'>started with</span> a 10-mile race involving five men and one woman.",
+                    "There were <span class='hl-blue'>60 participants,</span> in which Ms. Kamus kept the fastest speed and <span class='hl-blue'>won</span>.",
+                    "After she received <span class='hl-blue'>the prize</span>, the following time was for <span class='hl-blue'>children's activities.</span>",
+                    "<span class='hl-blue'>Activities</span> including football, swimming, skipping rope nhảy dây, and the children played together very happily.",
+                    "<span class='hl-blue'>At the end of the day</span>, the children were very hungry and <span class='hl-blue'>ate</span> out with their parents."
+                ]
+            },
+            {
+                id: 'q8',
+                part: 'PART 2-1',
+                title: 'THE WELLNESS DAY (NGÀY HỘI SỨC KHOẺ)',
+                startSentence: null,
+                data: [
+                    "The wellness day was organized <strong>on Friday</strong> to promote a better <strong>work-life balance</strong> for employees.",
+                    "Over <strong>50 staff members</strong> took part in the event, with <strong>Mr. Khan</strong> conducting <strong>a stress-relief workshop.</strong>",
+                    "After the workshops, <strong>recognition</strong> was given to those who suggested the most <strong>creative</strong> wellness idea.",
+                    "The program also featured team yoga sessions, time management talks, and a refreshing group walk.",
+                    "Employees enjoyed nutritious snacks and exchanged valuable tips on how to manage stress effectively."
+                ]
+            },
+            // ================= PART 2-2 =================
+            {
+                id: 'q9',
+                part: 'PART 2-2',
+                title: 'MOVIES TODAY AND IN THE PAST (Bản 1)',
+                startSentence: null,
+                data: [
+                    "Movies' today are <strong>different</strong> from movies in the past",
+                    "That's because the movies were only in <strong>black and white</strong>, and sometimes <strong>without sound</strong>.",
+                    "These films not only faced <strong>technological restrictions (giới hạn công nghệ)</strong> but were also produced on very <strong>limited budgets. (ngân sách hạn hẹp)</strong>",
+                    "Due to the lack of money, actors also <strong>had few opportunities to earn money (kiếm ít tiền)</strong> through acting.",
+                    "Now things have changed, actors and film producers can <strong>earn a lot of money (kiếm nhiều tiền)</strong> from film production."
+                ]
+            },
+            {
+                id: 'q10',
+                part: 'PART 2-2',
+                title: 'MOVIES TODAY AND IN THE PAST (Bản 2)',
+                startSentence: "Here are some ideas to help you talk about making films",
+                data: [
+                    "The films in that period were <strong>different</strong> from the films of today.",
+                    "This is because they were <strong>black and white</strong>, and there was <strong>no sound</strong>.",
+                    "In addition to these <strong>technical limitations</strong>, film producers also had a very <strong>low budget</strong>",
+                    "This lack of money mostly affected actors, and <strong>they didn't earn much</strong>",
+                    "Things have changed over time, and some of them have <strong>earned millions of dollars</strong> after appearing in films"
+                ]
+            },
+            {
+                id: 'q11',
+                part: 'PART 2-2',
+                title: 'PREPARING TO WRITE ABOUT A PLACE',
+                startSentence: null,
+                data: [
+                    "Before writing about a place, you need to <strong>do some research</strong> on it. (nghiên cứu)",
+                    "It is important to learn about the <strong>people</strong> and the <strong>history</strong> there carefully. (tìm hiểu con người, lịch sử)",
+                    "Even if you <strong>cannot visit</strong> the place, your writing will still look similar to <strong>real</strong> experiences. (lợi ích, như thật)",
+                    "You should also <strong>compare</strong> that <strong>place</strong> with your own <strong>country.</strong> (so sánh với nước mình)",
+                    "Such comparisons will make your writing more <strong>interesting</strong> and <strong>meaningful. (lợi ích, thú vị)</strong>"
+                ]
+            },
+            {
+                id: 'q12',
+                part: 'PART 2-2',
+                title: 'A NEW RESTAURANT',
+                startSentence: null,
+                data: [
+                    "I decided to eat out at a new restaurant, but it was really <strong>crowded.</strong>",
+                    "Luckily, the staff still helped me find <strong>a table</strong> and gave me the <strong>menu.</strong>",
+                    "The menu was not as good as I had expected, so I just chose the <strong>most expensive dish.</strong>",
+                    "It turned out that the dish I ordered was <strong>delicious.</strong>",
+                    "Because of that, I will definitely <strong>come back</strong> again."
+                ]
+            },
+            {
+                id: 'q13',
+                part: 'PART 2-2',
+                title: 'Workplace Evolution',
+                startSentence: "Workplaces have changed significantly from the past to the present.",
+                data: [
+                    "In the past, employees followed strict <strong>nine-to-five</strong> schedules.",
+                    "<strong>Limited technology</strong> once <strong>restricted remote</strong> work possibilities.",
+                    "Modern workplaces are adopting more <strong>flexible (linh hoạt)</strong> work models.",
+                    "Managers now use <strong>software</strong> to <strong>track</strong> project progress remotely.",
+                    "Today, companies experiment with <strong>shorter workweeks</strong> to boost productivity."
+                ]
+            },
+            {
+                id: 'q14',
+                part: 'PART 2-2',
+                title: 'END-OF-TERM PROJECT',
+                startSentence: "This is the instructions on your project.",
+                data: [
+                    "Your end-of-term project should <strong>focus on</strong> at least <strong>two of the given topics.</strong>",
+                    "It must include <strong>relevant pictures</strong> and your own <strong>test</strong> related to the subject",
+                    "After that, you will <strong>use these pictures</strong> and your written work to <strong>prepare</strong> a class presentation.",
+                    "During the presentation, you should <strong>provide a clear summary</strong> of your main ideas, and the presentation should last approximately <strong>five minutes.</strong>",
+                    "After the presentation, your classmates will have the opportunity to ask questions, and you will be expected to respond to them."
+                ]
+            },
+            {
+                id: 'q15',
+                part: 'PART 2-2',
+                title: 'Music show at the park',
+                startSentence: "Here are some directions and activities when visiting my place.",
+                data: [
+                    "The <strong>local authority</strong> planned, sponsored, and paid for everything.",
+                    "Because of this, it was <strong>free</strong> and <strong>five thousand people</strong> attended it.",
+                    "Many of them <strong>arrived early</strong> and visited nearby shops while they were waiting for it to begin.",
+                    "The staff there had a <strong>busy</strong> day, but they were able to close <strong>early</strong> and watch the famous singer perform.",
+                    "He performed for <strong>two hours</strong> and everyone had great <strong>fun.</strong>"
+                ]
+            }
+        ];
+
+        const appState = {};
+
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function initQuizzes() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = ''; 
+
+            let currentPart = '';
+
+            quizzes.forEach((quiz, index) => {
+                // Thêm tiêu đề phân cách giữa Part 2-1 và Part 2-2
+                if (quiz.part !== currentPart) {
+                    currentPart = quiz.part;
+                    const partHeader = document.createElement('div');
+                    partHeader.className = 'mt-10 mb-4 pb-2 border-b-4 border-orange-300';
+                    partHeader.innerHTML = `<h2 class="text-2xl md:text-3xl font-black text-orange-700 uppercase tracking-wider"><i class="fas fa-bookmark text-orange-400 mr-2"></i> ${currentPart}</h2>`;
+                    container.appendChild(partHeader);
+                }
+
+                const cleanData = quiz.data.map(item => item.replace(/^\d+\.\s*/, ''));
+                
+                appState[quiz.id] = {
+                    original: [...cleanData],
+                    available: shuffleArray([...cleanData]),
+                    selected: [],
+                    isChecking: false
+                };
+
+                // Hiển thị câu mở đầu nếu có
+                let startSentenceHTML = '';
+                if (quiz.startSentence) {
+                    startSentenceHTML = `
+                        <div class="bg-orange-100 border-l-4 border-orange-500 p-4 mb-4 rounded-r-lg shadow-sm">
+                            <span class="font-bold text-orange-700 bg-orange-200 px-2 py-0.5 rounded text-sm mr-2 shadow-sm">Câu 0 (Cố định)</span>
+                            <span class="text-[15px] md:text-base text-gray-800">${quiz.startSentence}</span>
+                        </div>
+                    `;
+                }
+
+                const section = document.createElement('section');
+                section.className = 'bg-white rounded-2xl shadow-lg overflow-hidden border border-orange-100';
+                
+                section.innerHTML = `
+                    <div class="bg-orange-50 border-b border-orange-200 px-6 py-4 flex flex-col md:flex-row justify-between md:items-center gap-2">
+                        <h2 class="text-lg font-bold text-orange-800 uppercase tracking-tight"><i class="fas fa-file-alt mr-2 text-orange-500"></i> Bài ${index + 1}: ${quiz.title}</h2>
+                        <span class="text-xs font-bold bg-orange-200 text-orange-800 px-3 py-1 rounded-full shadow-sm w-max">${quiz.data.length} Câu</span>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        
+                        ${startSentenceHTML}
+
+                        <!-- Khu vực đã chọn -->
+                        <div class="mb-6 mt-2">
+                            <h3 class="text-sm font-bold text-orange-700 mb-3 uppercase tracking-wide flex items-center gap-2">
+                                <i class="fas fa-list-ol"></i> Thứ tự bạn sắp xếp:
+                            </h3>
+                            <ul id="selected-${quiz.id}" class="space-y-2 min-h-[80px] p-4 border-2 border-dashed border-orange-300 rounded-xl bg-orange-50/50">
+                                <!-- Render JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Khu vực câu hỏi -->
+                        <div class="mb-8">
+                            <h3 class="text-sm font-bold text-orange-700 mb-3 uppercase tracking-wide flex items-center gap-2">
+                                <i class="fas fa-layer-group"></i> Các câu còn lại (Bấm để chọn):
+                            </h3>
+                            <ul id="available-${quiz.id}" class="space-y-2 min-h-[100px] p-4 bg-gray-50 rounded-xl border border-gray-200 shadow-inner">
+                                <!-- Render JS -->
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 items-center justify-between border-t border-orange-100 pt-5">
+                            <button onclick="checkAnswer('${quiz.id}')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition duration-200 flex items-center gap-2 transform hover:-translate-y-0.5">
+                                <i class="fas fa-check-double"></i> Nộp bài
+                            </button>
+                            <button onclick="resetQuiz('${quiz.id}')" class="text-orange-700 hover:text-orange-900 font-medium py-2 px-4 rounded-xl hover:bg-orange-100 transition duration-200 text-sm flex items-center gap-2">
+                                <i class="fas fa-undo"></i> Làm lại
+                            </button>
+                        </div>
+                        <div id="result-${quiz.id}" class="mt-5 hidden p-4 rounded-xl text-[15px] font-medium border shadow-sm"></div>
+                    </div>
+                `;
+                
+                container.appendChild(section);
+                renderQuiz(quiz.id);
+            });
+        }
+
+        function renderQuiz(quizId) {
+            const state = appState[quizId];
+            const selectedContainer = document.getElementById(`selected-${quizId}`);
+            const availableContainer = document.getElementById(`available-${quizId}`);
+            
+            // Render Selected Area
+            if (state.selected.length === 0 && !state.isChecking) {
+                selectedContainer.innerHTML = `<li class="text-orange-400 text-sm text-center italic py-4">Hãy bấm vào các câu ở danh sách bên dưới để sắp xếp vào đây.</li>`;
+            } else {
+                selectedContainer.innerHTML = state.selected.map((item, index) => {
+                    let statusClass = "bg-white border-orange-200 text-gray-800 shadow-sm hover:bg-red-50 hover:border-red-200";
+                    let icon = `<span class="bg-orange-500 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold mr-3 shrink-0 shadow-sm">${index + 1}</span>`;
+                    
+                    if (state.isChecking) {
+                        const isCorrect = item === state.original[index];
+                        if (isCorrect) {
+                            statusClass = "correct-item cursor-default shadow-sm text-gray-800";
+                            icon = `<span class="bg-emerald-500 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold mr-3 shrink-0 shadow-sm"><i class="fas fa-check"></i></span>`;
+                        } else {
+                            statusClass = "incorrect-item cursor-default shadow-sm text-gray-800";
+                            icon = `<span class="bg-rose-500 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold mr-3 shrink-0 shadow-sm"><i class="fas fa-times"></i></span>`;
+                        }
+                    }
+
+                    return `
+                        <li onclick="${state.isChecking ? '' : `unselectItem('${quizId}', ${index})`}" class="list-item border p-3.5 rounded-xl flex items-center ${statusClass} ${!state.isChecking ? 'cursor-pointer group' : ''}">
+                            ${icon}
+                            <div class="flex-1 text-[15px] md:text-base leading-snug">${item}</div>
+                            ${!state.isChecking ? `<i class="fas fa-minus-circle text-orange-200 text-xl ml-2 group-hover:text-red-400 transition-colors" title="Bỏ chọn"></i>` : ''}
+                        </li>
+                    `;
+                }).join('');
+            }
+
+            // Render Available Area
+            if (state.available.length === 0) {
+                availableContainer.innerHTML = `<li class="text-emerald-600 font-medium text-sm text-center py-6 bg-emerald-50 rounded-xl border border-emerald-100"><i class="fas fa-flag-checkered mr-2 text-lg"></i> Bạn đã xếp xong! Bấm <strong>Nộp bài</strong> để xem kết quả nhé.</li>`;
+            } else {
+                availableContainer.innerHTML = state.available.map((item, index) => `
+                    <li onclick="selectItem('${quizId}', ${index})" class="list-item bg-white border border-gray-200 p-3.5 rounded-xl flex items-center hover:bg-orange-50 hover:border-orange-300 text-gray-700 cursor-pointer shadow-sm group">
+                        <div class="text-gray-300 mr-3 group-hover:text-orange-400 transition-colors"><i class="far fa-hand-pointer text-lg"></i></div>
+                        <div class="flex-1 text-[15px] md:text-base leading-snug">${item}</div>
+                        <i class="fas fa-plus-circle text-orange-100 text-xl ml-2 group-hover:text-orange-500 transition-colors"></i>
+                    </li>
+                `).join('');
+            }
+        }
+
+        function selectItem(quizId, index) {
+            if (appState[quizId].isChecking) return;
+            const item = appState[quizId].available.splice(index, 1)[0];
+            appState[quizId].selected.push(item);
+            renderQuiz(quizId);
+        }
+
+        function unselectItem(quizId, index) {
+            if (appState[quizId].isChecking) return;
+            const item = appState[quizId].selected.splice(index, 1)[0];
+            appState[quizId].available.push(item);
+            renderQuiz(quizId);
+        }
+
+        function checkAnswer(quizId) {
+            const state = appState[quizId];
+            if (state.selected.length < state.original.length) {
+                alert("Vui lòng chọn đủ tất cả các câu trước khi nộp bài!");
+                return;
+            }
+
+            state.isChecking = true;
+            renderQuiz(quizId);
+
+            let correctCount = 0;
+            state.selected.forEach((item, index) => {
+                if (item === state.original[index]) correctCount++;
+            });
+
+            const resultDiv = document.getElementById(`result-${quizId}`);
+            resultDiv.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-300', 'bg-rose-50', 'text-rose-800', 'border-rose-300');
+            
+            if (correctCount === state.original.length) {
+                resultDiv.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-300');
+                resultDiv.innerHTML = `<i class="fas fa-star text-yellow-500 mr-2 text-lg"></i> Hoàn hảo! Bạn đã sắp xếp đúng toàn bộ <strong>${correctCount}/${state.original.length}</strong> câu.`;
+            } else {
+                resultDiv.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-300');
+                resultDiv.innerHTML = `<i class="fas fa-exclamation-triangle mr-2 text-lg"></i> Bạn xếp đúng vị trí <strong>${correctCount}/${state.original.length}</strong> câu. Các mục viền đỏ là sai vị trí, hãy làm lại nhé.`;
+            }
+        }
+
+        function resetQuiz(quizId) {
+            const state = appState[quizId];
+            state.isChecking = false;
+            
+            state.available = [...state.available, ...state.selected];
+            state.selected = [];
+            state.available = shuffleArray(state.available);
+
+            document.getElementById(`result-${quizId}`).classList.add('hidden');
+            renderQuiz(quizId);
+        }
+
+        document.addEventListener('DOMContentLoaded', initQuizzes);
+    </script>
+</body>
+</html>
